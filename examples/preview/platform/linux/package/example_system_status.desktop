@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SystemStatus Preview
+Exec=example_system_status
+Icon=example_system_status
+Categories=Utility;
+Terminal=false

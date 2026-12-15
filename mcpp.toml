@@ -1,0 +1,60 @@
+[package]
+name     = "SystemStatus"
+version  = "0.1.0"
+standard = "c++23"
+
+[package.metadata.huxerui]
+library   = "HuxerUI::SystemStatus"
+resources = "resources"
+name      = "SystemStatus"
+id        = "org.huxerui.lib.systemstatus"
+namespace = "huxerui::systemstatus"
+
+[dependencies]
+huxerui.huxerui = "0.7.0"
+
+[targets.huxerui_systemstatus]
+kind = "lib"
+
+[lib]
+path = "modules/SystemStatus.cppm"
+
+[build]
+sources      = []
+include_dirs = ["include"]
+
+[target.'cfg(env = "android")'.build]
+sources = ["platform/android/src/main/cpp/systemstatus_android.cpp"]
+
+[target.'cfg(env = "android")'.runtime]
+libraries = ["log"]
+
+[target.'cfg(os = "ios")'.build]
+sources  = ["platform/ios/src/systemstatus_ios.mm"]
+cxxflags = ["-fobjc-arc"]
+
+[target.'cfg(os = "ios")'.runtime]
+frameworks = ["Foundation", "Network", "UIKit"]
+
+[target.'cfg(os = "emscripten")'.build]
+sources = ["platform/web/src/systemstatus_web.cpp"]
+
+[target.'cfg(os = "windows")'.build]
+sources = ["platform/windows/src/systemstatus_windows.cpp"]
+defines = ["NOMINMAX", "WIN32_LEAN_AND_MEAN"]
+
+[target.'cfg(os = "windows")'.runtime]
+libraries = ["ole32", "iphlpapi", "ws2_32"]
+
+[target.'cfg(os = "macos")'.build]
+sources  = ["platform/macos/src/systemstatus_macos.mm"]
+cxxflags = ["-fobjc-arc"]
+
+[target.'cfg(os = "macos")'.runtime]
+frameworks = ["Foundation", "Network", "IOKit"]
+
+[target.'cfg(all(os = "linux", not(env = "android")))'.build]
+sources = ["platform/linux/src/systemstatus_linux.cpp"]
+
+[target.'cfg(all(os = "linux", not(env = "android")))'.xlings.workspace]
+"xim:glib" = "2.88.3"
