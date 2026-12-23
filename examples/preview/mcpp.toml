@@ -9,7 +9,7 @@ name = "SystemStatus Preview"
 id   = "org.huxerui.lib.systemstatus.preview"
 
 [dependencies]
-huxerui.huxerui = "0.7.0"
+huxerui.huxerui = "0.9.0"
 SystemStatus = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.

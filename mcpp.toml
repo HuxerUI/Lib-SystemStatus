@@ -11,7 +11,7 @@ id        = "org.huxerui.lib.systemstatus"
 namespace = "huxerui::systemstatus"
 
 [dependencies]
-huxerui.huxerui = "0.7.0"
+huxerui.huxerui = "0.9.0"
 
 [targets.huxerui_systemstatus]
 kind = "lib"
