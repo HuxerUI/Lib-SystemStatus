@@ -1,7 +1,11 @@
 [package]
-name     = "SystemStatus"
+namespace   = "huxerui"
+name     = "systemstatus"
 version  = "0.1.0"
 standard = "c++23"
+license     = "MIT"
+repo        = "https://github.com/HuxerUI/Lib-SystemStatus"
+description = "Lightweight zero-dependency system battery, memory, network, and thermal status library for HuxerUI"
 
 [package.metadata.huxerui]
 library   = "HuxerUI::SystemStatus"
@@ -11,13 +15,13 @@ id        = "org.huxerui.lib.systemstatus"
 namespace = "huxerui::systemstatus"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 
 [targets.huxerui_systemstatus]
 kind = "lib"
 
 [lib]
-path = "modules/SystemStatus.cppm"
+path = "modules/systemstatus.cppm"
 
 [build]
 sources      = []
